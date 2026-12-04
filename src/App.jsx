@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { supabase } from './lib/supabase'
+import Auth from './components/Auth'
 import './App.css'
 
 const secciones = {
@@ -32,10 +34,9 @@ const tiposCatalogo = {
   libros: 'book',
 }
 
-function cargarHistorias() {
+function cargarHistorias(claveAlmacenamiento) {
   try {
-    const datos = localStorage.getItem('k3pture-historias')
-    const lista = datos ? JSON.parse(datos) : []
+    const datos = localStorage.getItem(claveAlmacenamiento)
 
     if (!Array.isArray(lista)) return []
 
@@ -233,9 +234,12 @@ function DatosHistoria({ historia, onActualizar }) {
   )
 }
 
-function App() {
+function Biblioteca({ user, onSignOut }) {
+  const claveAlmacenamiento = `k3pture-historias-${user.id}`
   const [seccion, setSeccion] = useState(null)
-  const [historias, setHistorias] = useState(cargarHistorias)
+  const [historias, setHistorias] = useState(
+    () => cargarHistorias(claveAlmacenamiento)
+  )
   const [titulo, setTitulo] = useState('')
   const [datosLibro, setDatosLibro] = useState({
     autor: '',
