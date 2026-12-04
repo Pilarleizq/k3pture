@@ -1,0 +1,19 @@
+.project-signature {
+  width: 100%;
+  text-align: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  color: #3c497c;
+}
+
+.signature-author {
+  font-size: 13px;
+  margin: 0 0 6px;
+  opacity: 0.85;
+}
+
+.signature-copyright {
+  font-size: 11px;
+  margin: 0;
+  opacity: 0.65;
+}

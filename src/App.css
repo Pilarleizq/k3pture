@@ -636,3 +636,17 @@ body {
   color: #ffffff;
   border-color: var(--azul-logo);
 }
+
+.app {
+  position: relative;
+}
+
+.cabecera {
+  padding-top: 40px;
+}
+
+@media (max-width: 600px) {
+  .cabecera {
+    padding-top: 56px;
+  }
+}

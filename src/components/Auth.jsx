@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import './Auth.css'
+import { Eye, EyeOff } from 'lucide-react'
 
 export default function Auth() {
   const [isSignUp, setIsSignUp] = useState(false)
@@ -68,17 +69,26 @@ export default function Auth() {
     <main className="auth-page">
       <section className="auth-card">
 
-        <h1 className="auth-logo">k3pture</h1>
+        <h1 className="auth-logo">
+  <img
+    src="/logo.svg"
+    alt="K3pture"
+    className="auth-logo-img"
+  />
+</h1>
 
-        <p className="auth-tagline">
-          Todas tus historias, en un mismo lugar.
-        </p>
 
-        <h2>
-          {isSignUp
-            ? 'Crea tu cuenta'
-            : '¡Bienvenida de nuevo!'}
-        </h2>
+        <h2 className="auth-heading">
+  {isSignUp ? (
+    'Crea tu cuenta'
+  ) : (
+    <>
+      Lo que termina,
+      <br />
+      <span>no siempre se acaba</span>
+    </>
+  )}
+</h2>
 
         <form
           className="auth-form"
@@ -117,14 +127,18 @@ export default function Auth() {
             />
 
             <button
-              type="button"
-              className="auth-show-password"
-              aria-controls="auth-password"
-              aria-pressed={showPassword}
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? 'Ocultar' : 'Ver'}
-            </button>
+  type="button"
+  className="auth-show-password"
+  aria-controls="auth-password"
+  aria-label={
+    showPassword
+      ? 'Ocultar contraseña'
+      : 'Mostrar contraseña'
+  }
+  onClick={() => setShowPassword(!showPassword)}
+>
+  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+</button>
           </div>
 
           {isSignUp && (

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { supabase } from './lib/supabase'
 import Auth from './components/Auth'
 import './App.css'
+import Signature from './components/Signature'
+import ProfileMenu from './components/ProfileMenu'
 
 const secciones = {
   peliculas: {
@@ -37,6 +39,7 @@ const tiposCatalogo = {
 function cargarHistorias(claveAlmacenamiento) {
   try {
     const datos = localStorage.getItem(claveAlmacenamiento)
+    const lista = datos ? JSON.parse(datos) : []
 
     if (!Array.isArray(lista)) return []
 
@@ -274,19 +277,19 @@ function Biblioteca({ user, onSignOut }) {
   )
 
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        'k3pture-historias',
-        JSON.stringify(historias)
-      )
-      setErrorGuardado('')
-    } catch {
-      setErrorGuardado(
-        'No se ha podido guardar la lista en este navegador. ' +
-          'Los cambios podrían perderse al cerrar o recargar.'
-      )
-    }
-  }, [historias])
+  try {
+    localStorage.setItem(
+      claveAlmacenamiento,
+      JSON.stringify(historias)
+    )
+    setErrorGuardado('')
+  } catch {
+    setErrorGuardado(
+      'No se ha podido guardar la lista en este navegador. ' +
+        'Los cambios podrían perderse al cerrar o recargar.'
+    )
+  }
+}, [historias, claveAlmacenamiento])
 
   useEffect(() => {
     return () => {
@@ -511,8 +514,14 @@ function Biblioteca({ user, onSignOut }) {
   }
 
   return (
-    <main className="app">
-      <header className="cabecera">
+  <main className="app">
+
+    <ProfileMenu
+      user={user}
+      onSignOut={onSignOut}
+    />
+
+    <header className="cabecera">
         <h1 className="titulo-logo">
           <img
             src="/logo.svg"
@@ -521,6 +530,7 @@ function Biblioteca({ user, onSignOut }) {
           />
         </h1>
         <p>Historias que se quedan contigo</p>
+        
       </header>
 
       {errorGuardado && <p role="alert">{errorGuardado}</p>}
@@ -932,6 +942,71 @@ function Biblioteca({ user, onSignOut }) {
         </p>
       </footer>
     </main>
+  )
+}
+
+
+function App() {
+  const [session, setSession] = useState(null)
+  const [cargandoSesion, setCargandoSesion] = useState(true)
+  const [errorSesion, setErrorSesion] = useState('')
+
+  useEffect(() => {
+    const { data: { subscription } } =
+      supabase.auth.onAuthStateChange((_event, session) => {
+        setSession(session)
+        setCargandoSesion(false)
+      })
+
+    return () => {
+      subscription.unsubscribe()
+    }
+  }, [])
+
+  async function cerrarSesion() {
+    setErrorSesion('')
+
+    const { error } = await supabase.auth.signOut({
+      scope: 'local'
+    })
+
+    if (error) {
+      setErrorSesion(
+        'No se ha podido cerrar la sesión. Inténtalo de nuevo.'
+      )
+    }
+  }
+
+  if (cargandoSesion) {
+    return (
+      <main className="auth-page">
+        <p role="status">Cargando K3pture...</p>
+      </main>
+    )
+  }
+
+  if (!session) {
+  return (
+    <>
+      <Auth />
+      <Signature />
+    </>
+  )
+}
+
+  return (
+    <>
+      {errorSesion && (
+        <p role="alert">{errorSesion}</p>
+      )}
+
+      <Biblioteca
+        key={session.user.id}
+        user={session.user}
+        onSignOut={cerrarSesion}
+      />
+      <Signature />
+    </>
   )
 }
 
