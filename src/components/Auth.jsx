@@ -69,13 +69,15 @@ export default function Auth() {
     <main className="auth-page">
       <section className="auth-card">
 
-        <h1 className="auth-logo">
+        
+<h1 className="auth-logo">
   <img
-    src="/logo.svg"
-    alt="K3pture"
+    src="/keepture-logo.png"
+    alt="Keepture"
     className="auth-logo-img"
   />
 </h1>
+
 
 
         <h2 className="auth-heading">

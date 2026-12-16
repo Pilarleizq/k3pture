@@ -1,16 +1,25 @@
 /* PALETA */
 
+
+/* PALETA KEEPTURE */
+
 :root {
-  --fondo: #f3f6fc;
-  --superficie: #ffffff;
-  --azul-suave: #e9eef8;
-  --azul-logo: #3c4b7e;
-  --azul-oscuro: #243052;
-  --texto-secundario: #596887;
-  --borde: #ccd5e7;
-  --amarillo-logo: #ffdf95;
-  --amarillo-suave: #fff5dc;
+  --fondo: #F5EDDF;
+  --superficie: #FFFAF2;
+  --azul-suave: #EDE5D5;
+  --azul-logo: #802E32;
+  --azul-oscuro: #292722;
+  --texto-secundario: #6D655A;
+  --borde: #D8C4AA;
+  --amarillo-logo: #B9C9B5;
+  --amarillo-suave: #E8EEE4;
+
+  --burdeos: #802E32;
+  --verde-bosque: #304B3B;
+  --papel: #F5EDDF;
+  --tinta: #292722;
 }
+
 
 /* BASE */
 

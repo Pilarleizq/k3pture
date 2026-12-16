@@ -522,13 +522,15 @@ function Biblioteca({ user, onSignOut }) {
     />
 
     <header className="cabecera">
-        <h1 className="titulo-logo">
-          <img
-            src="/logo.svg"
-            alt="K3pture"
-            className="logo-principal"
-          />
-        </h1>
+        
+<h1 className="titulo-logo">
+  <img
+    src="/keepture-logo.png"
+    alt="Keepture"
+    className="logo-principal"
+  />
+</h1>
+
         <p>Historias que se quedan contigo</p>
         
       </header>

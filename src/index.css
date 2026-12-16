@@ -6,15 +6,17 @@
   font-display: swap;
 }
 
+
 :root {
-  font-family: "Bethany Elingston", sans-serif;;
-  color: #302638;
-  background: #fcf9ff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #292722;
+  background: #F5EDDF;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
 
 * {
   box-sizing: border-box;
@@ -126,4 +128,24 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+
+/* TIPOGRAFÍA EDITORIAL */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: #802E32;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
 }
